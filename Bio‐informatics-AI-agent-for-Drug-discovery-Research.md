@@ -1,4 +1,4 @@
-# Motivation and Background
+## Motivation and Background
 The primary motivation behind this work is to _reduce_ hallucinations in GenAI-generated responses when exploring information related to `drug discovery`. We chose drug discovery as our initial use case because it exemplifies a field where _accuracy_, _traceability_, and _data provenance_ are paramount. Researchers in this domain rely on _verifiable_ evidence to make critical decisions across multiple stages of the R&D pipeline. To address this need, our system functions as a Model Context Protocol (MCP) server that grounds large language model (LLM) outputs in _trusted_, _open-source_ biomedical databases. This ensures that every response is traceable to a reliable source. While our current implementation is focused on life sciences, the architecture is flexible and can be applied to any domain where reference-backed responses are essential—such as _clinical research_, _treatment planning_, or _regulatory review_.
 
 As GenAI platforms like _OpenAI_ and _Anthropic_ continue to advance, they are increasingly used to accelerate scientific discovery. These models are trained on vast and diverse datasets, making them excellent tools for surfacing general knowledge. However, their limitations become apparent when users need _precise_, _up-to-date_, or _evidence-supported_ data. In high-stakes domains like drug development, speculative or outdated information can lead to wasted resources or misinformed decisions. This is where frameworks like _LangChain_ and MCP-based server bring critical value. By integrating external data sources as ground truth and allowing LLM clients to dynamically select tools based on the context of a query, we enhance both the accuracy and trustworthiness of the system’s outputs.
@@ -6,9 +6,18 @@ As GenAI platforms like _OpenAI_ and _Anthropic_ continue to advance, they are i
 Ultimately, our goal is to equip drug discovery researchers with _reliable_, _most recent_, and _evidence-based_ information that supports decisions across the entire research pipeline. The system is designed to surface not just raw facts, but also contextual metadata—such as experimental details and confidence scores—so researchers can quickly evaluate findings and strategically plan the next round of experiments. This combination of GenAI flexibility with grounded factual rigor creates a more dependable and efficient decision-support system for scientific research.
 
 ## Open Source Biomedical Databases
+For this work, we focus on five key open-source biomedical databases that provide complementary information useful across various stages of the drug discovery pipeline:
+
+* _European Bioinformatics Institute_ Database
+* _Open Target GraphQL_ Database
+* _mygene.info_ (https://mygene.info/)
+* _uniprotkb_ Database
+* Research Collaboratory for Structural Bioinformatics (_RCSB_) Protein Data Bank
+
+These data sources offer a diverse range of disease-related, genomic, proteomic, and structural information that can be accessed via REST API, and integrated into our MCP framework to ground GenAI outputs in factual, domain-specific evidence.
 
 ## Knowledge Graph using Biomedical Databases 
 
-# Knowledge Graph for LLM Client
+## Knowledge Graph for LLM Client
 The following graph shows how the MCP server–client interaction can help drug discovery researchers by reducing `LLM hallucinations`.
 <img width="800" height="800" alt="Enhanced relational grpah bioinformatics drawio (1)" src="https://github.com/user-attachments/assets/b64767c9-43b4-4d85-80bb-dfcbd6911d91" />
