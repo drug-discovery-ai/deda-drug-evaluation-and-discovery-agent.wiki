@@ -1,2 +1,5 @@
+# Motivation and Background
+The primary motivation of this work is to reduce hallucinations when using GenAI systems to explore information related to drug discovery. While drug discovery is the focus of our current implementation, we selected it as a representative use case to demonstrate the broader utility of the approach. At its core, our system acts as an MCP (Model Context Protocol) server that grounds LLM outputs in factual data by referencing trusted, open-source biomedical databases. This framework can be extended to other domains where reliable, reference-backed responses are essential, such as clinical research or evidence-based treatment planning.
+# Knowledge Graph for LLM Client
 The following graph shows how the MCP server–client interaction can help drug discovery researchers by reducing `LLM hallucinations`.
-<img width="1121" height="1041" alt="Enhanced relational grpah bioinformatics drawio (1)" src="https://github.com/user-attachments/assets/b64767c9-43b4-4d85-80bb-dfcbd6911d91" />
+<img width="800" height="800" alt="Enhanced relational grpah bioinformatics drawio (1)" src="https://github.com/user-attachments/assets/b64767c9-43b4-4d85-80bb-dfcbd6911d91" />
