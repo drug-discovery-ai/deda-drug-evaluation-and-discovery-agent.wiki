@@ -5,6 +5,10 @@ As GenAI platforms like _OpenAI_ and _Anthropic_ continue to advance, they are i
 
 Ultimately, our goal is to equip drug discovery researchers with _reliable_, _most recent_, and _evidence-based_ information that supports decisions across the entire research pipeline. The system is designed to surface not just raw facts, but also contextual metadata—such as experimental details and confidence scores—so researchers can quickly evaluate findings and strategically plan the next round of experiments. This combination of GenAI flexibility with grounded factual rigor creates a more dependable and efficient decision-support system for scientific research.
 
+## Open Source Biomedical Databases
+
+## Knowledge Graph using Biomedical Databases 
+
 # Knowledge Graph for LLM Client
 The following graph shows how the MCP server–client interaction can help drug discovery researchers by reducing `LLM hallucinations`.
 <img width="800" height="800" alt="Enhanced relational grpah bioinformatics drawio (1)" src="https://github.com/user-attachments/assets/b64767c9-43b4-4d85-80bb-dfcbd6911d91" />
