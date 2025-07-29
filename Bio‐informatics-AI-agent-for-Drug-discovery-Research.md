@@ -8,11 +8,11 @@ Ultimately, our goal is to equip drug discovery researchers with _reliable_, _up
 ## Open Source Biomedical Databases
 For this work, we currently focus on five key open-source biomedical databases that provide complementary information useful across various stages of the drug discovery pipeline:
 
-* _European Bioinformatics Institute_ Database
-* _Open Target GraphQL_ Database
-* _mygene.info_ (https://mygene.info/)
-* _uniprotkb_ Database
-* Research Collaboratory for Structural Bioinformatics (_RCSB_) Protein Data Bank
+* European Bioinformatics Institute Database (https://www.ebi.ac.uk/)
+* Open Target GraphQL Database (https://platform-docs.opentargets.org/)
+* mygene.info (https://mygene.info/)
+* uniprotkb Database (https://www.uniprot.org/)
+* Research Collaboratory for Structural Bioinformatics _RCSB_ (https://www.rcsb.org/)
 
 These data sources offer a diverse range of disease-related, genomic, proteomic, and structural information that can be accessed via REST API, and integrated into our MCP framework to ground GenAI outputs in factual, domain-specific evidence.
 
