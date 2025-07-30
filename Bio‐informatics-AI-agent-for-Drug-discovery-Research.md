@@ -16,7 +16,7 @@ For this work, we currently focus on five key open-source biomedical databases t
 * uniprotkb Database (https://www.uniprot.org/)
 * Research Collaboratory for Structural Bioinformatics _RCSB_ (https://www.rcsb.org/)
 
-These data sources offer a diverse range of disease-related, genomic, proteomic, and structural information that can be accessed via REST API, and integrated into our MCP framework to ground GenAI outputs in factual, domain-specific evidence.
+These data sources offer a wide range of disease-related, genomic, protein-level, and structural information, all accessible through REST APIs. We've integrated them into our MCP framework to set the ground truth for LLM clients—making sure their responses are based on real, trustworthy data.
 
 ## Knowledge Graph using Biomedical Databases 
 
