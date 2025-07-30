@@ -10,10 +10,10 @@ Ultimately, we want to give researchers not just answers, but supporting details
 ## Open Source Biomedical Databases
 For this work, we currently focus on five key open-source biomedical databases that provide complementary information useful across various stages of the drug discovery pipeline:
 
-* European Bioinformatics Institute Database (https://www.ebi.ac.uk/)
-* Open Target GraphQL Database (https://platform-docs.opentargets.org/)
+* European Bioinformatics Institute (https://www.ebi.ac.uk/)
+* Open Target (https://platform-docs.opentargets.org/)
 * mygene.info (https://mygene.info/)
-* uniprotkb Database (https://www.uniprot.org/)
+* Uniprotkb (https://www.uniprot.org/)
 * Research Collaboratory for Structural Bioinformatics _RCSB_ (https://www.rcsb.org/)
 
 These data sources offer a wide range of disease-related, genomic, protein-level, and structural information, all accessible through REST APIs. We've integrated them into our MCP framework to set the ground truth for LLM clients—making sure their responses are based on real, trustworthy data.
