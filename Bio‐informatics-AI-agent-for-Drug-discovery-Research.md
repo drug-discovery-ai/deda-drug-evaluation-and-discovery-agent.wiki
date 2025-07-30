@@ -10,7 +10,7 @@ Ultimately, we want to give researchers not just answers, but supporting details
 ## Open Source Biomedical Databases
 For this work, we currently focus on five key open-source biomedical databases that provide complementary information useful across various stages of the drug discovery pipeline:
 
-* European Bioinformatics Institute (https://www.ebi.ac.uk/)
+* European Bioinformatics Institute _EBI_ (https://www.ebi.ac.uk/)
 * Open Target (https://platform-docs.opentargets.org/)
 * mygene.info (https://mygene.info/)
 * Uniprotkb (https://www.uniprot.org/)
@@ -18,7 +18,13 @@ For this work, we currently focus on five key open-source biomedical databases t
 
 These data sources offer a wide range of disease-related, genomic, protein-level, and structural information, all accessible through REST APIs. We've integrated them into our MCP framework to set the ground truth for LLM clients—making sure their responses are based on real, trustworthy data.
 
-## Knowledge Graph using Biomedical Databases 
+## Knowledge Graph using Biomedical Databases, Scope of our Work
+We leverage _cross-reference_ keys obtained through REST calls to various open-source biomedical databases. These keys help us connect and align related data across sources, improving the consistency and reliability of the information we provide. While we currently support five data sources, community contributions are encouraged to expand this tool—connecting additional databases and building a more comprehensive knowledge graph that drug discovery researchers can use throughout different stages of their R&D pipeline.
+
+It's important to note that the structure of a knowledge graph can vary depending on the use case. For example, some researchers may be interested only in disease symptoms and approved drugs, without needing information about genes or chemical structures. In such cases, a single data source—like the _Open Targets_ platform—may be enough, since its API provides detailed information on diseases, related symptoms, approved drugs, and supporting evidence.
+
+However, the Open Targets API requires an _ontology identifier_ for the disease of interest. To make this easier, we integrate the Ontology Lookup Service (_OLS_) provided by the European Bioinformatics Institute (EBI). This allows researchers to search for disease terms using simple keywords and retrieve the correct cross-referenced _ontology ID_(e.g. EFO_0000349). That ID can then be passed to the Open Targets API to look up disease-specific details—making the process simple and efficient for use cases focused on disease-to-drug exploration.
+
 
 ## Knowledge Graph for LLM Client
 The following graph shows how the MCP server–client interaction can help drug discovery researchers by reducing `LLM hallucinations`.
