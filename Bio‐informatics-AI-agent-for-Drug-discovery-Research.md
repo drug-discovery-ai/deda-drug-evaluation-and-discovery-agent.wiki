@@ -29,3 +29,5 @@ However, the Open Targets API requires an _ontology identifier_ for the disease 
 ## Knowledge Graph for LLM Client
 The following graph shows how the MCP server–client interaction can help drug discovery researchers by reducing `LLM hallucinations`.
 <img width="800" height="800" alt="Enhanced relational grpah bioinformatics drawio (1)" src="https://github.com/user-attachments/assets/b64767c9-43b4-4d85-80bb-dfcbd6911d91" />
+
+##  Role of Knowledge Discovery graph in Monoclonal Antibody (mAb) Research
