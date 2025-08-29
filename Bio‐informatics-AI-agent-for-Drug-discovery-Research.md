@@ -1,7 +1,7 @@
 ## Motivation and Background
 Our goal is to reduce hallucinations in GenAI-generated responses when exploring information related to drug discovery. We chose this field because it demands _accuracy_, _traceability_, and _reliable_ resources. Researchers depend on solid, verifiable data to make decisions throughout the R&D process.
 
-To address this, we built a system powered by Model Context Protocol (MCP) that connects LLMs to trusted, open-source biomedical databases. This ensures answers are backed by real, referenceable data. While we focus on life sciences, the same approach can apply to other areas like clinical research or treatment planning.
+To address this, we built a system powered by both Model Context Protocol (MCP) and Langchain that connects LLMs to trusted, open-source biomedical databases. This ensures answers are backed by real, referenceable data. While we focus on life sciences, the same approach can apply to other areas like clinical research or treatment planning.
 
 GenAI tools like _OpenAI_ and _Anthropic_ are great for surfacing general knowledge—but when users need _precise_, _up-to-date_, or _evidence-based_ answers, those models fall short. That’s where _LangChain_ and _MCP_-based solutions come in. They let LLMs pull from real data and choose the right tool for the job. In our case, we use MCP to drive that logic.
 
