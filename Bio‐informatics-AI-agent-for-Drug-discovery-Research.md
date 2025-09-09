@@ -42,6 +42,59 @@ Beyond disease and drug relationships, our system also supports the structural b
 The following graph shows how the MCP server–client interaction can help drug discovery researchers by reducing `LLM hallucinations`.
 <img width="800" height="800" alt="Enhanced relational grpah bioinformatics drawio (1)" src="https://github.com/user-attachments/assets/b64767c9-43b4-4d85-80bb-dfcbd6911d91" />
 
+## Example Knowledge Graph JSON
+
+Below is a sample output returned by the tool.  
+This example shows how a disease (breast carcinoma) links to two targets (PIK3CA and MS4A1), including their biological details, tractability, protein IDs, and known drugs.
+
+```json
+{
+  "disease": {
+    "id": "EFO_0000305",
+    "name": "breast carcinoma",
+    "description": "A carcinoma of the breast..."
+  },
+  "targets": [
+    {
+      "approved_symbol": "PIK3CA",
+      "target_id": "ENSG00000121879",
+      "description": [ "Key kinase..." ],
+      "target_details": {
+        "biotype": "protein_coding",
+        "functionDescriptions": [ "Catalytic subunit..." ],
+        "tractability": [ ... ],
+        "proteinIds": [ ... ],
+        "knownDrugs": {
+          "count": 3,
+          "rows": [
+            { "drugId": "CHEMBL3545068", "name": "Alpelisib", "drugType": "Small molecule", "phase": "Approved" },
+            ...
+          ]
+        }
+      }
+    },
+    {
+      "approved_symbol": "MS4A1",
+      "target_id": "ENSG00000156738",
+      "description": [ "CD20, a B-lymphocyte surface molecule..." ],
+      "target_details": {
+        "biotype": "protein_coding",
+        "functionDescriptions": [ "B-cell surface protein..." ],
+        "tractability": [ ... ],
+        "proteinIds": [ ... ],
+        "knownDrugs": {
+          "count": 2,
+          "rows": [
+            { "drugId": "CHEMBL1201587", "name": "Rituximab", "drugType": "Antibody", "phase": "Approved" },
+            ...
+          ]
+        }
+      }
+    }
+  ]
+}
+```
+
 ## Final Remark
 By combining disease ontologies, target discovery platforms, protein sequence databases, and structural biology resources such as RCSB PDB and AlphaFold DB, our tool provides a unified knowledge graph for drug discovery research. This integration enables researchers to move fluidly from disease terms to molecular targets, from targets to protein sequences and structures, and finally to drugs and ligands.
 
