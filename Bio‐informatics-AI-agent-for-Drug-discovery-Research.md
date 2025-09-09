@@ -42,4 +42,9 @@ Beyond disease and drug relationships, our system also supports the structural b
 The following graph shows how the MCP server–client interaction can help drug discovery researchers by reducing `LLM hallucinations`.
 <img width="800" height="800" alt="Enhanced relational grpah bioinformatics drawio (1)" src="https://github.com/user-attachments/assets/b64767c9-43b4-4d85-80bb-dfcbd6911d91" />
 
-##  Role of Knowledge Discovery graph in Monoclonal Antibody (mAb) Research
+## Remark
+By combining disease ontologies, target discovery platforms, protein sequence databases, and structural biology resources such as RCSB PDB and AlphaFold DB, our tool provides a unified knowledge graph for drug discovery research. This integration enables researchers to move fluidly from disease terms to molecular targets, from targets to protein sequences and structures, and finally to drugs and ligands.
+
+The result is a flexible, extensible platform that can support a wide range of R&D workflows—from simple disease-to-drug lookups to advanced protein-structure–based design strategies. This is particularly valuable in **monoclonal antibody (mAb)** research, where identifying and characterizing antigen targets, analyzing protein epitopes, and studying structural interactions are critical steps in antibody design and optimization.
+
+With community contributions and the addition of more open-source biomedical data sources, the tool has the potential to grow into a comprehensive assistant for drug discovery researchers, supporting both small-molecule and biologics pipelines.
