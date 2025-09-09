@@ -133,16 +133,7 @@ The **SwissProt cross-reference (`uniprot_swissprot`)** is particularly importan
 -  Linked to **PDB (RCSB)** for experimentally resolved protein structures  
 -  Linked to **AlphaFold DB** for predicted 3D structures  
 
-This means the returned JSON can be **enriched in the next step** with structural and sequence-level data.  
-
----
-
-**Workflow Extension:**
-
-- Disease → Target → Drugs (as shown in JSON)  
-- **+ UniProt** → sequence, domains, functional metadata  
-- **+ PDB** → experimental structures with ligands  
-- **+ AlphaFold** → predicted structures for unresolved proteins  
+This means the returned JSON can be **enriched in the next step** with target protein structural and sequence-level data.  
 
 ---
 
