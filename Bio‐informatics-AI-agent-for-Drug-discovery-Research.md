@@ -29,7 +29,11 @@ For this work, we currently focus on five key open-source biomedical databases t
 These data sources offer a wide range of disease-related, genomic, protein-level, and structural information, all accessible through REST APIs. We've integrated them into our MCP framework to set the ground truth for LLM clients—making sure their responses are based on real, trustworthy data.
 
 ## Knowledge Graph using Biomedical Databases, Scope of our Work
-We leverage cross-reference keys obtained through REST calls to various open-source biomedical databases. These keys help us connect and align related data across sources, improving the consistency and reliability of the information we provide. While we currently support five data sources, community contributions are encouraged to expand this tool—connecting additional databases and building a more comprehensive knowledge graph that drug discovery researchers can use throughout different stages of their R&D pipeline.
+| <img width="700" alt="overall architecture" src="https://github.com/user-attachments/assets/88f0331d-7c0c-41e0-962e-d94cc3f8d610" /> | This diagram shows the overall architecture.|
+|---|---|
+
+
+We leverage cross-reference keys obtained through REST calls to various open-source biomedical databases. These keys help us connect and align related data across sources, improving the consistency and reliability of the information we provide. While we currently support six data sources, community contributions are encouraged to expand this tool—connecting additional databases and building a more comprehensive knowledge graph that drug discovery researchers can use throughout different stages of their R&D pipeline.
 
 It’s important to note that the structure of a knowledge graph can vary depending on the use case. For example, some researchers may be interested only in disease symptoms and approved drugs, without needing information about genes or chemical structures. In such cases, a single data source—like the Open Targets platform—may be sufficient, since its API provides detailed information on diseases, related symptoms, approved drugs, and supporting evidence.
 
