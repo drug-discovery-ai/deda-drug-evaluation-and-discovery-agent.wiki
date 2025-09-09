@@ -33,13 +33,17 @@ These data sources offer a wide range of disease-related, genomic, protein-level
 |---|---|
 
 
-We leverage cross-reference keys obtained through REST calls to various open-source biomedical databases. These keys help us connect and align related data across sources, improving the consistency and reliability of the information we provide. While we currently support six data sources, community contributions are encouraged to expand this tool—connecting additional databases and building a more comprehensive knowledge graph that drug discovery researchers can use throughout different stages of their R&D pipeline.
+We construct the knowledge graph by leveraging cross-reference keys across open-source biomedical databases. These keys ensure that disease, target, drug, and protein structure data are aligned and consistent.
 
-It’s important to note that the structure of a knowledge graph can vary depending on the use case. For example, some researchers may be interested only in disease symptoms and approved drugs, without needing information about genes or chemical structures. In such cases, a single data source—like the Open Targets platform—may be sufficient, since its API provides detailed information on diseases, related symptoms, approved drugs, and supporting evidence.
+* Disease resolution – User queries are mapped to ontology IDs (e.g., EFO_0000305) using the EBI Ontology Lookup Service (OLS).
 
-However, the Open Targets API requires an ontology identifier for the disease of interest. To make this easier, we integrate the Ontology Lookup Service (OLS) provided by the European Bioinformatics Institute (EBI). This allows researchers to search for disease terms using simple keywords and retrieve the correct cross-referenced ontology ID (e.g. EFO_0000349). That ID can then be passed to the Open Targets API to look up disease-specific details—making the process simple and efficient for use cases focused on disease-to-drug exploration.
+* Target discovery – Ontology IDs are passed to Open Targets, which returns associated targets, their functions, tractability, genetic constraints, and known drugs.
 
-Beyond disease and drug relationships, our system also supports the structural biology perspective. We integrate resources such as the RCSB Protein Data Bank (PDB) and AlphaFold DB to provide access to experimentally determined and computationally predicted protein structures. This enables researchers to move seamlessly from identifying a disease target to retrieving its sequence, structural data, and even known co-crystallized ligands. By combining UniProt, PDB, and AlphaFold resources, the knowledge graph not only connects disease and drug data but also supports protein-structure–based analyses essential for rational drug design.
+* Structural enrichment – Targets are cross-referenced with UniProt for sequences and annotations, PDB/RCSB for experimental structures, and AlphaFold DB for predicted 3D models.
+
+* Knowledge graph assembly – All of this information is unified into a knowledge graph that connects disease → targets → drugs → protein structure.
+
+This modular design allows researchers to start with a simple disease name and seamlessly move to target validation, drug association, and protein-structure exploration—making it useful across different stages of the R&D pipeline, from hypothesis generation to rational drug design.
 
 
 ## Example Knowledge Graph JSON
