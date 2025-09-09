@@ -116,6 +116,7 @@ This example shows how a disease (breast carcinoma) links to two targets (PIK3CA
   ]
 }
 ```
+> ⚙️ **Note:** The JSON above is generated from **EBI (Ontology Lookup Service)** and **OpenTargets**.  
 ### ✅ Next Step: Structural Data
 
 The **SwissProt cross-reference (`uniprot_swissprot`)** is particularly important:
