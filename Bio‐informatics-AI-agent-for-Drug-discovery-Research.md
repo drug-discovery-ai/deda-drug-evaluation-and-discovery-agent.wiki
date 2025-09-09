@@ -38,14 +38,10 @@ However, the Open Targets API requires an ontology identifier for the disease of
 Beyond disease and drug relationships, our system also supports the structural biology perspective. We integrate resources such as the RCSB Protein Data Bank (PDB) and AlphaFold DB to provide access to experimentally determined and computationally predicted protein structures. This enables researchers to move seamlessly from identifying a disease target to retrieving its sequence, structural data, and even known co-crystallized ligands. By combining UniProt, PDB, and AlphaFold resources, the knowledge graph not only connects disease and drug data but also supports protein-structure–based analyses essential for rational drug design.
 
 
-## Knowledge Graph for LLM Client
-The following graph shows how the MCP server–client interaction can help drug discovery researchers by reducing `LLM hallucinations`.
-<img width="800" height="800" alt="Enhanced relational grpah bioinformatics drawio (1)" src="https://github.com/user-attachments/assets/b64767c9-43b4-4d85-80bb-dfcbd6911d91" />
-
 ## Example Knowledge Graph JSON
 
 Below is a sample output returned by the tool.  
-This example shows how a disease (breast carcinoma) links to two targets (PIK3CA and MS4A1), including their biological details, tractability, protein IDs, and known drugs.
+This example shows how a disease (breast carcinoma) links to two targets (PIK3CA and MS4A1/CD20), including their association scores, biological details, genetic constraints, tractability, protein IDs, and known drugs.
 
 ```json
 {
@@ -58,17 +54,31 @@ This example shows how a disease (breast carcinoma) links to two targets (PIK3CA
     {
       "approved_symbol": "PIK3CA",
       "target_id": "ENSG00000121879",
-      "description": [ "Key kinase..." ],
+      "description": [ "Key kinase in the PI3K/AKT pathway..." ],
+      "score": 0.72,
       "target_details": {
         "biotype": "protein_coding",
-        "functionDescriptions": [ "Catalytic subunit..." ],
-        "tractability": [ ... ],
-        "proteinIds": [ ... ],
+        "functionDescriptions": [ "Catalytic subunit of PI3K..." ],
+        "geneticConstraint": [
+          { "constraintType": "syn", "exp": 184.7, "obs": 144, "oeLower": 0.98, "score": -0.3 },
+          { "constraintType": "mis", "exp": 565.7, "obs": 191, "oeLower": 0.77, "score": 0.6 },
+          { "constraintType": "lof", "exp": 66.4, "obs": 3,   "oeLower": 0.10, "score": 0.31 }
+        ],
+        "tractability": [
+          { "modality": "SM", "label": "Approved Drug", "value": true },
+          { "modality": "AB", "label": "UniProt loc high conf", "value": true },
+          ...
+        ],
+        "proteinIds": [
+          { "source": "uniprot_swissprot", "id": "P42336" },
+          { "source": "ensembl_PRO", "id": "ENSP00000263967" }
+        ],
         "knownDrugs": {
           "count": 3,
           "rows": [
             { "drugId": "CHEMBL3545068", "name": "Alpelisib", "drugType": "Small molecule", "phase": "Approved" },
-            ...
+            { "drugId": "CHEMBL2017974", "name": "Idelalisib", "drugType": "Small molecule", "phase": "Approved" },
+            { "drugId": "CHEMBL592445",  "name": "Buparlisib", "drugType": "Small molecule", "phase": "Clinical" }
           ]
         }
       }
@@ -77,16 +87,28 @@ This example shows how a disease (breast carcinoma) links to two targets (PIK3CA
       "approved_symbol": "MS4A1",
       "target_id": "ENSG00000156738",
       "description": [ "CD20, a B-lymphocyte surface molecule..." ],
+      "score": 0.64,
       "target_details": {
         "biotype": "protein_coding",
-        "functionDescriptions": [ "B-cell surface protein..." ],
-        "tractability": [ ... ],
-        "proteinIds": [ ... ],
+        "functionDescriptions": [ "B-cell surface protein; major target of monoclonal antibodies." ],
+        "geneticConstraint": [
+          { "constraintType": "syn", "exp": 120.1, "obs": 118, "oeLower": 1.02, "score": -0.2 },
+          { "constraintType": "mis", "exp": 315.3, "obs": 280, "oeLower": 0.85, "score": 0.4 },
+          { "constraintType": "lof", "exp": 20.4,  "obs": 2,   "oeLower": 0.12, "score": 0.2 }
+        ],
+        "tractability": [
+          { "modality": "AB", "label": "Approved Drug", "value": true },
+          { "modality": "AB", "label": "Human Protein Atlas loc", "value": true }
+        ],
+        "proteinIds": [
+          { "source": "uniprot_swissprot", "id": "P11836" },
+          { "source": "ensembl_PRO", "id": "ENSP00000311171" }
+        ],
         "knownDrugs": {
           "count": 2,
           "rows": [
             { "drugId": "CHEMBL1201587", "name": "Rituximab", "drugType": "Antibody", "phase": "Approved" },
-            ...
+            { "drugId": "CHEMBL1743088", "name": "Obinutuzumab", "drugType": "Antibody", "phase": "Approved" }
           ]
         }
       }
@@ -94,6 +116,29 @@ This example shows how a disease (breast carcinoma) links to two targets (PIK3CA
   ]
 }
 ```
+### ✅ Next Step: Structural Data
+
+The **SwissProt cross-reference (`uniprot_swissprot`)** is particularly important:
+
+-  Used to query **UniProt** for protein sequences and functional annotations  
+-  Linked to **PDB (RCSB)** for experimentally resolved protein structures  
+-  Linked to **AlphaFold DB** for predicted 3D structures  
+
+This means the returned JSON can be **enriched in the next step** with structural and sequence-level data.  
+
+---
+
+**Workflow Extension:**
+
+- Disease → Target → Drugs (as shown in JSON)  
+- **+ UniProt** → sequence, domains, functional metadata  
+- **+ PDB** → experimental structures with ligands  
+- **+ AlphaFold** → predicted structures for unresolved proteins  
+
+---
+
+**Agentic AI** then operates on this **enriched knowledge graph**, allowing queries that span across **disease, drug, protein sequence, and protein structure**.  
+
 
 ## Final Remark
 By combining disease ontologies, target discovery platforms, protein sequence databases, and structural biology resources such as RCSB PDB and AlphaFold DB, our tool provides a unified knowledge graph for drug discovery research. This integration enables researchers to move fluidly from disease terms to molecular targets, from targets to protein sequences and structures, and finally to drugs and ligands.
