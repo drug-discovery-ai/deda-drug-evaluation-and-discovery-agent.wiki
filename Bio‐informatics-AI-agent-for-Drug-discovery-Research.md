@@ -138,7 +138,28 @@ This means the returned JSON can be **enriched in the next step** with structura
 
 ---
 
-**Agentic AI** then operates on this **enriched knowledge graph**, allowing queries that span across **disease, drug, protein sequence, and protein structure**.  
+### 🤖 Agentic AI Workflow
+
+1. **Disease resolution**  
+   The Agentic AI first resolves the **disease name from the user query** into a valid ontology identifier (**EFO ID**) using the **EBI Ontology Lookup Service (OLS)**.  
+   - Example: `"breast cancer"` → `EFO_0000305`  
+
+2. **Knowledge graph construction**  
+   The EFO ID is passed to **OpenTargets**, which returns associated **targets, genetic constraints, tractability, protein IDs, and known drugs** — generating the JSON shown above.  
+
+3. **Structural data enrichment**  
+   Using the `uniprot_swissprot` cross-reference, the graph is enriched with:  
+   - 🔗 **UniProt** (sequence + annotations)  
+   - 🧬 **PDB (RCSB)** (experimental structures + ligands)  
+   - 🔮 **AlphaFold DB** (predicted 3D structures)  
+
+4. **Agentic reasoning**  
+   Finally, the Agentic AI operates on this **enriched knowledge graph**, enabling queries that seamlessly connect:  
+   - Disease ↔ Targets  
+   - Targets ↔ Drugs  
+   - Targets ↔ Protein Sequences  
+   - Targets ↔ Protein Structures  
+
 
 
 ## Final Remark
