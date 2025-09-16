@@ -140,7 +140,7 @@ This means the returned JSON can be **enriched in the next step** with target pr
 ### 🤖 Agentic AI Workflow
 
 1. **Disease resolution**  
-   The Agentic AI first resolves the **disease name from the user query** into a valid ontology identifier (**EFO ID**) using the **EBI Ontology Lookup Service (OLS)**.  
+   The Agentic AI first resolves the **disease name** from the **user query** into a valid ontology identifier (**EFO ID**) using the **EBI Ontology Lookup Service (OLS)**.  
    - Example: `"breast cancer"` → `EFO_0000305`  
 
 2. **Knowledge graph construction**  
