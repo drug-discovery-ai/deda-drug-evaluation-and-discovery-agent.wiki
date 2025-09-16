@@ -29,7 +29,7 @@ For this work, we currently focus on five key open-source biomedical databases t
 These data sources offer a wide range of disease-related, genomic, protein-level, and structural information, all accessible through REST APIs. We've integrated them into our **DEDA** framework to set the ground truth for LLM clients—making sure their responses are based on real, trustworthy data.
 
 ## Knowledge Graph using Biomedical Databases, Scope of our Work
-| <img width="700" alt="overall architecture" src="https://github.com/user-attachments/assets/88f0331d-7c0c-41e0-962e-d94cc3f8d610" /> | This diagram shows the overall architecture.|
+| <img width="700" alt="overall architecture" src="https://github.com/user-attachments/assets/88f0331d-7c0c-41e0-962e-d94cc3f8d610" /> | This diagram shows the overall knowledge graph architecture.|
 |---|---|
 
 
