@@ -3,7 +3,7 @@ Our goal is to reduce hallucinations in GenAI-generated responses when exploring
 
 To address this, we built a system powered by both Model Context Protocol (MCP) and Langchain that connects LLMs to trusted, open-source biomedical databases. This ensures answers are backed by real, referenceable data. While we focus on life sciences, the same approach can apply to other areas like clinical research or treatment planning.
 
-GenAI tools like _OpenAI_ and _Anthropic_ are great for surfacing general knowledge—but when users need _precise_, _up-to-date_, or _evidence-based_ answers, those models fall short. That’s where _LangChain_ and _MCP_-based solutions come in. They let LLMs pull from real data and choose the right tool for the job. 
+GenAI tools like _OpenAI_ and _Anthropic_ are great for surfacing general knowledge—but when users need _precise_, _up-to-date_, or _evidence-based_ answers, those models fall short. That’s where _LangChain_ or _MCP_-based solutions come in. They let LLMs pull from real data and choose the right tool for the job. 
 
 Ultimately, we want to give researchers not just answers, but supporting details—like experiment metadata and confidence scores—so they can better interpret results and plan next steps. By grounding GenAI output in real sources, we improve both explainability (why) and interpretability (how), making GenAI more useful and trustworthy in real research. On that ground we propose **Drug Evaluation and Discovery Agent** (i.e. DEDA) which addresses all the challenges mentioned above.
 
