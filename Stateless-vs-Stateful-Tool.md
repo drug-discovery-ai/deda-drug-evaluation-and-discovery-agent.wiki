@@ -18,7 +18,7 @@ Sometimes _simplicity_ wins. For example, HTTP is stateless — if it had to rem
 
 _Lightweight_ is another advantage. If a tool can run with a tiny resource footprint, it not only improves performance but also supports sustainability by consuming less compute and energy. 
 
-What stateful offers
+## What stateful offers
 
 * **Efficiency** Stateful tools can reuse results from previous runs, reducing repeated work and saving compute cycles.
 
@@ -29,5 +29,7 @@ What stateful offers
 * **Flexibility** for Complex Systems Many infrastructure-heavy systems (e.g., databases, caches, workflow engines) rely on state to avoid waste and to support advanced features.
 
 Sometimes _efficiency_ wins. For example, caching database queries in memory reduces latency far more than recomputing or refetching results every time.
+
+
 
 
