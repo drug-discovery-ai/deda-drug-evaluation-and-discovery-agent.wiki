@@ -17,7 +17,7 @@ For advanced users interested in protein structures to support novel drug design
 Currently, the system leverages OpenAI and Anthropic models to resolve queries against a `knowledge graph`. This knowledge graph is constructed from multiple open-source biomedical databases, ensuring comprehensive and reliable coverage of disease–target–drug relationships.   
 
 ## Open Source Biomedical Databases
-For this work, we currently focus on five key open-source biomedical databases that provide complementary information useful across various stages of the drug discovery pipeline:
+For this work, we currently focus on few key open-source biomedical databases that provide complementary information useful across various stages of the drug discovery pipeline:
 
 * European Bioinformatics Institute _EBI_
 * Open Target 
