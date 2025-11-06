@@ -1,3 +1,5 @@
+Privacy note: The app does not store any user's data in a cloud storage. The user is able to use their own OpenAI API key to use the app. 
+
 ## Motivation and Background
 Our goal is to reduce hallucinations in GenAI-generated responses when exploring information related to drug discovery. We chose this field because it demands _accuracy_, _traceability_, and _reliable_ resources. Researchers depend on solid, verifiable data to make decisions throughout the R&D process.
 
